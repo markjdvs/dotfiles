@@ -15,6 +15,7 @@ Applies to every project. Project instructions (`AGENTS.md`/`CLAUDE.md` in the r
 ## Workflow
 
 - Work happens in task dirs at `~/src/tasks/<branch>/`. A task dir is not a git repo; each project inside it is a worktree. `cd` into the project before running git, tests or a dev server.
+- When a session references a project by its path (e.g. `@~/src/work/terraform`) that has no worktree in the task dir yet, extend the task to it before reading or changing it: fetch origin, fast-forward the default branch (`main` or `master`), create a worktree from it on the task's branch at `~/src/tasks/<branch>/<repo>` (as `sessions create-task` does), and add the repo to the task dir's `CLAUDE.md` project list. Use a different branch name only when the user gives one. Read and search the worktree, never the original checkout, which may be stale.
 - A repo's domain language lives in its root `CONTEXT.md`. Use its terms, avoid the ones it lists under _Avoid_, and add new terms there as they're settled.
 - Working documents (plans, notes, HTML pages) are local files. Never publish them to a hosted service.
 - Session artefacts (helper scripts, query output, generated links, scratch files) go in a subdirectory of the task dir, e.g. `~/src/tasks/<branch>/staging-logs/`, never `/tmp` or another system temp dir. They belong to the session and must survive until it is properly finished. Keep them outside the project worktrees so they never end up in a commit.
