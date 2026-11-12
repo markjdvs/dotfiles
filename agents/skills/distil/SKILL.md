@@ -39,6 +39,9 @@ token-saving artefact, not a log. Suggested shape:
 ## In flight / open threads
 - <what's half-done, what's unresolved>
 
+## Gotchas hit
+- <error or dead end> → <what fixed it or what to avoid>
+
 ## Next steps
 - [ ] <the very next actions>
 
@@ -48,6 +51,15 @@ token-saving artefact, not a log. Suggested shape:
 
 Omit empty sections. Prefer the fewest lines that let you pick up where you left
 off.
+
+`Gotchas hit` is the one section where history earns its place: an error you
+already diagnosed, a tool that refused, a path that looked right and wasn't. A
+fresh session that lacks these repeats the dead end. Keep each to a line; drop
+anything a resumer could not act on.
+
+A snapshot replaces `/compact`, not just `/clear`. Running `/compact` before
+`/clear` summarises the transcript at its fullest and then discards the result;
+`/distil` then `/clear` is the whole sequence.
 
 ## 3. Append to FRICTION.md
 
